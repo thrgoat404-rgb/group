@@ -1,5 +1,35 @@
 <!DOCTYPE html>
 <title>Our Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    font-size: 22px;          /* bigger number = more zoomed in */
+    background: #1e1e2e;
+    color: #eee;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  button {
+    font: inherit;
+    padding: 14px 32px;
+    margin: 8px;              /* space between buttons */
+    border: none;
+    border-radius: 12px;
+    background: #45475a;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { background: #6c63ff; }
+  .tab {
+    margin-top: 32px;
+    padding: 60px 32px;
+    background: #2a2a3c;
+    border-radius: 16px;
+  }
+</style>
 <button onclick="show('home')">Home</button>
 <button onclick="show('game')">Game</button>
 
