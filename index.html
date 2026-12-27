@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<title>Our Hub</title>
+<button onclick="show('home')">Home</button>
+<button onclick="show('game')">Game</button>
+
+<div id="home" class="tab">Welcome!</div>
+<div id="game" class="tab" hidden>A game goes here.</div>
+
+<script>
+function show(name) {
+  for (const tab of document.querySelectorAll('.tab')) {
+    tab.hidden = tab.id !== name;
+  }
+}
+</script>
