@@ -32,9 +32,16 @@
 </style>
 <button onclick="show('home')">Home</button>
 <button onclick="show('game')">Game</button>
+<button onclick="show('board')">Whiteboard</button>
 
 <div id="home" class="tab">Welcome!</div>
 <div id="game" class="tab" hidden>A game goes here.</div>
+
+<div id="board" class="tab" hidden>
+  <input type="color" id="colour">
+  <button onclick="clearBoard()">Clear</button>
+  <canvas id="canvas" width="800" height="500" style="width:100%; background:white; touch-action:none"></canvas>
+</div>
 
 <script>
 function show(name) {
@@ -42,4 +49,32 @@ function show(name) {
     tab.hidden = tab.id !== name;
   }
 }
+
+  const canvas = document.getElementById('canvas');
+const colour = document.getElementById('colour');
+const pen = canvas.getContext('2d');
+
+function position(e) {
+  const scale = canvas.width / canvas.clientWidth;
+  return [e.offsetX * scale, e.offsetY * scale];
+}
+
+canvas.onpointerdown = e => {
+  pen.beginPath();
+  pen.moveTo(...position(e));
+};
+
+canvas.onpointermove = e => {
+  if (e.buttons !== 1) return;
+  pen.lineWidth = 4;
+  pen.lineCap = 'round';
+  pen.strokeStyle = colour.value;
+  pen.lineTo(...position(e));
+  pen.stroke();
+};
+
+function clearBoard() {
+  pen.clearRect(0, 0, canvas.width, canvas.height);
+}
+  
 </script>
