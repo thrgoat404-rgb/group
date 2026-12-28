@@ -46,6 +46,7 @@
 <button onclick="show('files')">Send file</button>
 <button onclick="show('topics'); loadTopics()">Topics</button>
 
+<p>Online: <b id="onlineCount">...</b></p>
 <div id="home" class="tab">Welcome!</div>
 
 <div id="game" class="tab" hidden>
@@ -134,6 +135,15 @@ function saveTopic() {
   pywebview.api.set_friend(friendTopic.value)
     .then(text => document.getElementById('status').textContent = text);
 }
+
+function updateCount() {
+  pywebview.api.online_count().then(n => onlineCount.textContent = n);
+}
+
+window.addEventListener('pywebviewready', () => {
+  setTimeout(updateCount, 3000);    // give your own check-in time to arrive
+  setInterval(updateCount, 60000);  // then refresh every minute
+});
 
 function attach(kind) {
   pywebview.api.pick_file(kind).then(name => {
