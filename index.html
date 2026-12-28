@@ -97,6 +97,13 @@ canvas.onpointermove = e => {
   pen.stroke();
 };
 
+function report(reply) {
+  const status = document.getElementById('status');
+  status.textContent = 'Sending...';
+  reply.then(text => status.textContent = text)
+       .catch(() => status.textContent = 'Failed to send');
+}
+  
 function clearBoard() {
   pen.clearRect(0, 0, canvas.width, canvas.height);
 }
@@ -105,6 +112,6 @@ function clearBoard() {
 
 <input id="imageLink" placeholder="https:// image link">
 <input id="popupTitle" placeholder="Popup title">
-<button onclick="pywebview.api.send_link(document.getElementById('imageLink').value.trim(), document.getElementById('popupTitle').value)">Send link</button>
-<button onclick="pywebview.api.send_file(document.getElementById('popupTitle').value)">Send file</button>
+<button onclick="report(pywebview.api.send_link(document.getElementById('imageLink').value.trim(), document.getElementById('popupTitle').value))">Send link</button>
+<button onclick="report(pywebview.api.send_file(document.getElementById('popupTitle').value))">Send file</button>
 <button onclick="pywebview.api.quit()">Quit</button>
