@@ -36,7 +36,7 @@
 
 <div id="home" class="tab">Welcome!</div>
 
-<div id="game" class="tab">
+<div id="game" class="tab" hidden>
 <button onclick="pywebview.api.play('rock')">Rock</button>
 <button onclick="pywebview.api.play('paper')">Paper</button>
 <button onclick="pywebview.api.play('scissors')">Scissors</button>
@@ -103,6 +103,7 @@ function clearBoard() {
   
 </script>
 
+<input id="imageLink" placeholder="https:// image link">
 <input id="popupTitle" placeholder="Popup title">
 <button onclick="pywebview.api.send_link(document.getElementById('imageLink').value.trim(), document.getElementById('popupTitle').value)">Send link</button>
 <button onclick="pywebview.api.send_file(document.getElementById('popupTitle').value)">Send file</button>
