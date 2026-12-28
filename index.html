@@ -35,7 +35,12 @@
 <button onclick="show('board')">Whiteboard</button>
 
 <div id="home" class="tab">Welcome!</div>
-<div id="game" class="tab" hidden>A game goes here.</div>
+
+<div id="game" class="tab">
+<button onclick="pywebview.api.play('rock')">Rock</button>
+<button onclick="pywebview.api.play('paper')">Paper</button>
+<button onclick="pywebview.api.play('scissors')">Scissors</button>
+</div>
 
 <div id="board" class="tab" hidden>
   <input type="color" id="colour">
