@@ -38,23 +38,65 @@
     background: #2a2a3c;
     border-radius: 16px;
   }
+  #grid {
+  display: grid;                      /* arrange the children in a grid */
+  grid-template-columns: repeat(3, 100px);  /* 3 columns */
+  grid-auto-rows: 100px;              /* each row's height */
+  gap: 6px;                           /* space between squares */
+  justify-content: center;
+}
+  #grid button {
+    margin: 0;                          /* undo your normal button spacing */
+    padding: 0;
+}
 </style>
+
+<!--main buttons-->
 <button onclick="show('home')">Home</button>
 <button onclick="show('game')">Game</button>
 <button onclick="show('board')">Whiteboard</button>
 <button onclick="show('images')">Send image</button>
 <button onclick="show('files')">Send file</button>
 <button onclick="show('topics'); loadTopics()">Topics</button>
+<!--until here-->
 
 <p>Online: <b id="onlineCount">...</b></p>
 <div id="home" class="tab">Welcome!</div>
 
+<!--game menu-->
 <div id="game" class="tab" hidden>
+<button onclick="show('rps')">RPS</button>
+<button onclick="show('ttt')">Tic-Tac-Toe</button>
+</div>
+<!--until here-->
+
+<!--rock paper scissors-->
+<div id="rps" class="tab" hidden>
 <button onclick="pywebview.api.play('rock')">Rock</button>
 <button onclick="pywebview.api.play('paper')">Paper</button>
 <button onclick="pywebview.api.play('scissors')">Scissors</button>
 </div>
+<!--until here-->
 
+<!--tic tac toe-->
+<div id="ttt" class="tab" hidden>
+<div id="grid">
+<button onclick="move(0)"></button>
+<button onclick="move(1)"></button>
+<button onclick="move(2)"></button>
+<button onclick="move(3)"></button>
+<button onclick="move(4)"></button>
+<button onclick="move(5)"></button>
+<button onclick="move(6)"></button>
+<button onclick="move(7)"></button>
+<button onclick="move(8)"></button>
+</div>
+</div>
+<!--until here-->
+
+
+
+<!--whiteboard-->
 <div id="board" class="tab" hidden>
   <input type="color" id="colour">
   <button onclick="clearBoard()">Clear</button>
@@ -79,7 +121,14 @@ function saveDrawing() {
 }
 </script>
 </div>
+<!--until here-->
 
+
+
+
+
+
+<!--important functions-->
 <script>
 function show(name) {
   for (const tab of document.querySelectorAll('.tab')) {
@@ -154,9 +203,10 @@ function attach(kind) {
 function clearBoard() {
   pen.clearRect(0, 0, canvas.width, canvas.height);
 }
-  
 </script>
+<!--until here-->
 
+<!--send images-->
 <div id="images" class="tab" hidden>
   <input id="imageTitle" placeholder="Popup title">
   <h3>By link</h3>
@@ -167,19 +217,29 @@ function clearBoard() {
   <span id="imageName"></span>
   <button onclick="report(pywebview.api.send_file('image', imageTitle.value), ['imageName', 'imageTitle'])">Send</button>
 </div>
+<!--until here-->
 
+<!--send files-->
 <div id="files" class="tab" hidden>
   <input id="fileTitle" placeholder="Popup title">
   <button onclick="attach('file')">Attach file</button>
   <span id="fileName"></span>
   <button onclick="report(pywebview.api.send_file('file', fileTitle.value), ['fileName', 'fileTitle'])">Send</button>
 </div>
+<!--until here-->
 
+<!--change topic-->
 <div id="topics" class="tab" hidden>
   <p>Your topic: <b id="myTopic"></b></p>
   <input id="friendTopic" placeholder="Friend's topic">
   <button onclick="saveTopic()">Save</button>
 </div>
+<!--until here-->
 
+<!--send status-->
 <p id="status"></p>
+<!--until here-->
+
+<!--close app-->
 <button onclick="pywebview.api.quit()">Quit</button>
+<!--until here-->
