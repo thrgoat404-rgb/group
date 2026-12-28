@@ -44,6 +44,7 @@
 <button onclick="show('board')">Whiteboard</button>
 <button onclick="show('images')">Send image</button>
 <button onclick="show('files')">Send file</button>
+<button onclick="show('topics'); loadTopics()">Topics</button>
 
 <div id="home" class="tab">Welcome!</div>
 
@@ -122,6 +123,18 @@ function report(reply, boxes) {
   }).catch(() => status.textContent = 'Failed to send');
 }
 
+function loadTopics() {
+  pywebview.api.get_topics().then(([mine, friend]) => {
+    myTopic.textContent = mine;
+    friendTopic.value = friend;
+  });
+}
+
+function saveTopic() {
+  pywebview.api.set_friend(friendTopic.value)
+    .then(text => document.getElementById('status').textContent = text);
+}
+
 function attach(kind) {
   pywebview.api.pick_file(kind).then(name => {
     if (name) document.getElementById(kind + 'Name').textContent = name;
@@ -150,6 +163,12 @@ function clearBoard() {
   <button onclick="attach('file')">Attach file</button>
   <span id="fileName"></span>
   <button onclick="report(pywebview.api.send_file('file', fileTitle.value), ['fileName', 'fileTitle'])">Send</button>
+</div>
+
+<div id="topics" class="tab" hidden>
+  <p>Your topic: <b id="myTopic"></b></p>
+  <input id="friendTopic" placeholder="Friend's topic">
+  <button onclick="saveTopic()">Save</button>
 </div>
 
 <p id="status"></p>
