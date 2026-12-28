@@ -103,7 +103,7 @@ function clearBoard() {
   
 </script>
 
-<input id="imageLink" placeholder="https:// image link">
-<button onclick="pywebview.api.send_link(document.getElementById('imageLink').value.trim())">Send link</button>
-<button onclick="pywebview.api.send_file()">Send file</button>
+<input id="popupTitle" placeholder="Popup title">
+<button onclick="pywebview.api.send_link(document.getElementById('imageLink').value.trim(), document.getElementById('popupTitle').value)">Send link</button>
+<button onclick="pywebview.api.send_file(document.getElementById('popupTitle').value)">Send file</button>
 <button onclick="pywebview.api.quit()">Quit</button>
